@@ -1,0 +1,69 @@
+<h1>localStorage</h1>
+
+<input type="text" id="userName" placeholder="Usuario">
+<input type="password" id="password" placeholder="Senha">
+
+<button onclick="cadastrar()">
+    cadastrar
+</button>
+
+<br>
+<br>
+<br>
+
+<input type="text" id="userNameLogin" placeholder="Usuario">
+<input type="password" id="passwordLogin" placeholder="Senha">
+
+<button onclick="login()">
+    Login
+</button>
+
+<script>
+    const usuarios = []
+    function cadastrar() {
+        const userName = document.getElementById('userName').value;
+        const password = document.getElementById('password').value;
+
+        const usuario = {
+            userName,
+            password
+        }
+
+        const usuarios = JSON.parse(localStorage.getItem("usuarios"))
+        const existe = usuarios.some(user => user.userName === userName)
+
+        if(existe){
+            alert("Usuario ja cadastrado!!!")
+            return
+        }
+
+        usuarios.push(usuario)
+
+        localStorage.setItem('usuarios', JSON.stringify(usuarios))
+    }
+
+    function login() {
+        const userName = document.getElementById('userNameLogin').value
+        const password = document.getElementById('passwordLogin').value
+
+        const bancoDeDados = JSON.parse(localStorage.getItem('usuarios'))
+        console.log(bancoDeDados);
+        
+        let isValid = false;
+
+        for (let i in bancoDeDados) {
+            console.log(i);
+            console.log(bancoDeDados[i]);
+            if (bancoDeDados[i].userName == userName && bancoDeDados[i].password == password) {
+                isValid = true
+                break
+            }
+        }
+
+        if (isValid == true) {
+            alert('Pode entrar')
+        } else{
+            alert('Não pode entrar')
+        }
+    }
+</script>
